@@ -1,4 +1,4 @@
-# GTasks TUI Migration Plan
+# gtasks+ TUI Migration Plan
 
 ## Overview
 
@@ -7,6 +7,7 @@ Transform the current Cobra-based CLI into a full-screen interactive TUI using C
 ## Architecture
 
 ### Technology Stack
+
 - **Bubbletea**: TUI framework for building terminal applications
 - **Lipgloss**: Styling library for terminal UI
 - **Bubbles**: Reusable Bubbletea components (list, textinput, spinner, etc.)
@@ -20,24 +21,24 @@ flowchart TD
     Start([Application Start]) --> CheckAuth{Authenticated?}
     CheckAuth -->|No| LoginView[Login View]
     CheckAuth -->|Yes| MainMenu[Main Menu View]
-    
+
     LoginView --> AuthFlow[OAuth2 Flow]
     AuthFlow -->|Success| MainMenu
     AuthFlow -->|Error| ErrorView[Error View]
-    
+
     MainMenu --> TaskListsView[Task Lists View]
     MainMenu --> SettingsView[Settings View]
     MainMenu --> LogoutAction[Logout Action]
-    
+
     TaskListsView --> TaskListView[Task List Detail View]
     TaskListView --> TaskDetailView[Task Detail View]
     TaskListView --> CreateTaskView[Create Task Form]
     TaskListView --> EditTaskView[Edit Task Form]
-    
+
     TaskDetailView --> TaskListView
     CreateTaskView --> TaskListView
     EditTaskView --> TaskListView
-    
+
     SettingsView --> MainMenu
     LogoutAction --> LoginView
     ErrorView --> MainMenu
@@ -46,6 +47,7 @@ flowchart TD
 ## Views and Screens
 
 ### 1. **Login View** (`ui/login.go`)
+
 - Display welcome message
 - Show "Login" button/option
 - Handle OAuth2 flow (reuse existing `api.Login()`)
@@ -53,6 +55,7 @@ flowchart TD
 - Display success/error messages
 
 ### 2. **Main Menu View** (`ui/menu.go`)
+
 - List of available actions:
   - View Task Lists
   - Settings
@@ -61,6 +64,7 @@ flowchart TD
 - Enter to select
 
 ### 3. **Task Lists View** (`ui/tasklists.go`)
+
 - Display all task lists in a scrollable list
 - Show task list title
 - Option to:
@@ -71,6 +75,7 @@ flowchart TD
   - Return to main menu (Esc or Q)
 
 ### 4. **Task List Detail View** (`ui/tasks.go`)
+
 - Header showing task list name
 - Scrollable list of tasks
 - Task display format:
@@ -88,6 +93,7 @@ flowchart TD
   - Return to task lists (Esc or Q)
 
 ### 5. **Task Detail View** (`ui/task_detail.go`)
+
 - Full task information display:
   - Title
   - Description/Notes
@@ -101,6 +107,7 @@ flowchart TD
   - Return to task list (Esc or Q)
 
 ### 6. **Create/Edit Task Form** (`ui/task_form.go`)
+
 - Form fields:
   - Title (required)
   - Notes/Description
@@ -109,10 +116,12 @@ flowchart TD
 - Save (Enter) and Cancel (Esc)
 
 ### 7. **Create Task List Form** (`ui/tasklist_form.go`)
+
 - Simple form with title input
 - Save and Cancel options
 
 ### 8. **Error View** (`ui/error.go`)
+
 - Display error messages
 - Option to return to previous view
 
@@ -124,7 +133,7 @@ sequenceDiagram
     participant Model as Bubbletea Model
     participant API as api package
     participant Google as Google Tasks API
-    
+
     UI->>Model: User Action
     Model->>API: GetService()
     API->>Google: API Request
@@ -139,7 +148,7 @@ sequenceDiagram
 ### File Organization
 
 ```
-gtasks/
+gtasks+/
 ├── main.go                    # Entry point, initialize Bubbletea
 ├── ui/
 │   ├── app.go                # Main app model and update/view functions
@@ -162,33 +171,40 @@ gtasks/
 ## Key Implementation Details
 
 ### 1. **Main App Model** (`ui/app.go`)
+
 - State machine managing current view
 - Navigation stack for back navigation
 - Global state (service client, current tasklist, etc.)
 - Message types for view transitions
 
 ### 2. **View State Management**
+
 Each view will have its own model struct that implements:
+
 - `Init()` - Initialize view
 - `Update(msg tea.Msg)` - Handle messages
 - `View()` - Render view
 
 ### 3. **Navigation System**
+
 - Use message types to trigger view changes
 - Maintain navigation history for back button
 - Handle Esc key globally to go back
 
 ### 4. **API Integration**
+
 - Reuse existing `api.GetService()`, `api.GetTaskLists()`, etc.
 - Handle async operations with Bubbletea commands
 - Show loading states during API calls
 
 ### 5. **Styling**
+
 - Use Lipgloss for consistent styling
 - Support light/dark terminal themes
 - Define color scheme in `ui/components/styles.go`
 
 ### 6. **Keyboard Navigation**
+
 - Arrow keys: Navigate lists/menus
 - Enter: Select/Confirm
 - Esc: Go back/Cancel
@@ -202,15 +218,18 @@ Each view will have its own model struct that implements:
 ## Migration Steps
 
 1. **Setup Dependencies**
+
    - Add Bubbletea, Lipgloss, and Bubbles to `go.mod`
    - Remove Cobra and related dependencies
 
 2. **Create UI Structure**
+
    - Set up base app model in `ui/app.go`
    - Create view interfaces and base components
    - Define style constants
 
 3. **Implement Views**
+
    - Start with Login view (simplest)
    - Implement Main Menu
    - Build Task Lists view
@@ -219,11 +238,13 @@ Each view will have its own model struct that implements:
    - Implement forms for create/edit
 
 4. **Wire Up Navigation**
+
    - Implement state machine for view transitions
    - Add keyboard handlers
    - Test navigation flow
 
 5. **Polish and Testing**
+
    - Add loading states
    - Improve error handling
    - Test all CRUD operations
@@ -252,4 +273,3 @@ require (
 - **Visual Feedback**: Immediate updates, loading states
 - **Modern Interface**: Clean, styled terminal UI
 - **Maintainability**: Clear separation of UI and business logic
-

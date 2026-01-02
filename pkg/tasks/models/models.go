@@ -1,5 +1,19 @@
 package models
 
-type TaskList struct{}
+import "time"
 
-type Task struct{}
+type TaskList struct {
+	TaskListName string
+	TaskListID   string
+}
+
+type Task struct {
+	TaskListID      string
+	TaskName        string
+	TaskID          string
+	TaskDescription string
+	TaskDueDate     string
+	TaskCompleted   bool
+	TaskCreatedAt   time.Time
+	TaskUpdatedAt   time.Time
+}

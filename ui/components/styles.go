@@ -4,223 +4,191 @@ import (
 	"github.com/charmbracelet/lipgloss"
 )
 
-// Cyberpunk 2077 Color Palette
+// Color Palette (keeping the same colors, but cleaner usage)
 var (
 	// Primary Colors
-	CyberpunkBlack     = lipgloss.Color("0")   // Pure black
-	CyberpunkYellow    = lipgloss.Color("226") // Bright yellow (#FFFF00)
-	CyberpunkNeonBlue  = lipgloss.Color("45")  // Cyan/Neon blue (#00FFFF)
-	CyberpunkNeonGreen = lipgloss.Color("46")  // Bright green (#00FF00)
+	ColorBlack    = lipgloss.Color("0")   // Pure black
+	ColorYellow   = lipgloss.Color("226")  // Bright yellow
+	ColorCyan     = lipgloss.Color("45")   // Cyan/Neon blue
+	ColorGreen    = lipgloss.Color("46")   // Bright green
 
 	// Accent Colors
-	CyberpunkDarkGray  = lipgloss.Color("235") // Dark gray background
-	CyberpunkGray      = lipgloss.Color("240") // Medium gray
-	CyberpunkLightGray = lipgloss.Color("250") // Light gray text
+	ColorDarkGray  = lipgloss.Color("235") // Dark gray
+	ColorGray      = lipgloss.Color("240") // Medium gray
+	ColorLightGray = lipgloss.Color("250") // Light gray text
 
 	// Status Colors
-	CyberpunkRed    = lipgloss.Color("196") // Bright red for errors
-	CyberpunkOrange = lipgloss.Color("208") // Orange for warnings
+	ColorRed    = lipgloss.Color("196") // Bright red for errors
+	ColorOrange = lipgloss.Color("208") // Orange for warnings
 )
 
-// Base Styles
+// Base Styles - btop-like minimal design
 var (
-	// Container Styles
+	// Container Styles - no background for transparency
 	ContainerStyle = lipgloss.NewStyle().
-			Border(lipgloss.RoundedBorder()).
-			BorderForeground(CyberpunkNeonBlue).
+			Border(lipgloss.NormalBorder()).
+			BorderForeground(ColorCyan).
 			Padding(1, 2).
-			Background(CyberpunkBlack).
-			Foreground(CyberpunkNeonGreen)
+			Foreground(ColorGreen)
 
 	WindowStyle = lipgloss.NewStyle().
-			Border(lipgloss.DoubleBorder()).
-			BorderForeground(CyberpunkYellow).
+			Border(lipgloss.NormalBorder()).
+			BorderForeground(ColorCyan).
 			Padding(1, 2).
-			Background(CyberpunkDarkGray).
-			Foreground(CyberpunkNeonGreen)
+			Foreground(ColorGreen)
 
 	PanelStyle = lipgloss.NewStyle().
-			Border(lipgloss.ThickBorder()).
-			BorderForeground(CyberpunkNeonBlue).
+			Border(lipgloss.NormalBorder()).
+			BorderForeground(ColorCyan).
 			Padding(0, 1).
-			Background(CyberpunkBlack)
+			Foreground(ColorGreen)
 
-	// Text Styles
+	// Text Styles - clean and minimal
 	TitleStyle = lipgloss.NewStyle().
-			Foreground(CyberpunkYellow).
-			Background(CyberpunkBlack).
+			Foreground(ColorYellow).
 			Bold(true).
 			Padding(0, 1)
 
 	HeadingStyle = lipgloss.NewStyle().
-			Foreground(CyberpunkNeonBlue).
+			Foreground(ColorCyan).
 			Bold(true).
 			MarginTop(1).
 			MarginBottom(1)
 
 	NormalTextStyle = lipgloss.NewStyle().
-			Foreground(CyberpunkNeonGreen).
-			Background(CyberpunkBlack)
+			Foreground(ColorGreen)
 
 	DimTextStyle = lipgloss.NewStyle().
-			Foreground(CyberpunkGray).
-			Background(CyberpunkBlack)
+			Foreground(ColorGray)
 
 	HighlightStyle = lipgloss.NewStyle().
-			Foreground(CyberpunkBlack).
-			Background(CyberpunkYellow).
+			Foreground(ColorBlack).
+			Background(ColorYellow).
 			Bold(true)
 
-	// Button Styles
+	// Button Styles - minimal, btop-like
 	ButtonStyle = lipgloss.NewStyle().
-			Foreground(CyberpunkBlack).
-			Background(CyberpunkYellow).
+			Foreground(ColorBlack).
+			Background(ColorYellow).
 			Bold(true).
 			Padding(0, 2).
 			MarginRight(1)
 
 	ButtonActiveStyle = lipgloss.NewStyle().
-				Foreground(CyberpunkBlack).
-				Background(CyberpunkNeonBlue).
-				Bold(true).
-				Padding(0, 2).
-				MarginRight(1)
+			Foreground(ColorBlack).
+			Background(ColorCyan).
+			Bold(true).
+			Padding(0, 2).
+			MarginRight(1)
 
 	ButtonInactiveStyle = lipgloss.NewStyle().
-				Foreground(CyberpunkGray).
-				Background(CyberpunkDarkGray).
-				Padding(0, 2).
-				MarginRight(1)
+			Foreground(ColorGray).
+			Padding(0, 2).
+			MarginRight(1)
 
-	// List Styles
+	// List Styles - clean selection
 	ListItemStyle = lipgloss.NewStyle().
-			Foreground(CyberpunkNeonGreen).
-			Background(CyberpunkBlack).
+			Foreground(ColorGreen).
 			PaddingLeft(1)
 
 	ListItemSelectedStyle = lipgloss.NewStyle().
-				Foreground(CyberpunkBlack).
-				Background(CyberpunkYellow).
-				Bold(true).
-				PaddingLeft(1)
+			Foreground(ColorBlack).
+			Background(ColorYellow).
+			Bold(true).
+			PaddingLeft(1)
 
 	ListItemActiveStyle = lipgloss.NewStyle().
-				Foreground(CyberpunkBlack).
-				Background(CyberpunkNeonBlue).
-				Bold(true).
-				PaddingLeft(1)
+			Foreground(ColorBlack).
+			Background(ColorCyan).
+			Bold(true).
+			PaddingLeft(1)
 
 	// Status Styles
 	SuccessStyle = lipgloss.NewStyle().
-			Foreground(CyberpunkNeonGreen).
+			Foreground(ColorGreen).
 			Bold(true)
 
 	ErrorStyle = lipgloss.NewStyle().
-			Foreground(CyberpunkRed).
-			Bold(true).
-			Background(CyberpunkBlack)
+			Foreground(ColorRed).
+			Bold(true)
 
 	WarningStyle = lipgloss.NewStyle().
-			Foreground(CyberpunkOrange).
+			Foreground(ColorOrange).
 			Bold(true)
 
 	InfoStyle = lipgloss.NewStyle().
-			Foreground(CyberpunkNeonBlue).
+			Foreground(ColorCyan).
 			Bold(true)
 
-	// Form Styles
+	// Form Styles - minimal borders
 	InputStyle = lipgloss.NewStyle().
-			Foreground(CyberpunkNeonGreen).
-			Background(CyberpunkDarkGray).
+			Foreground(ColorGreen).
 			Border(lipgloss.NormalBorder()).
-			BorderForeground(CyberpunkNeonBlue).
+			BorderForeground(ColorCyan).
 			Padding(0, 1)
 
 	InputFocusedStyle = lipgloss.NewStyle().
-				Foreground(CyberpunkYellow).
-				Background(CyberpunkDarkGray).
-				Border(lipgloss.ThickBorder()).
-				BorderForeground(CyberpunkYellow).
-				Padding(0, 1)
+			Foreground(ColorYellow).
+			Border(lipgloss.NormalBorder()).
+			BorderForeground(ColorYellow).
+			Padding(0, 1)
 
 	LabelStyle = lipgloss.NewStyle().
-			Foreground(CyberpunkNeonBlue).
+			Foreground(ColorCyan).
 			Bold(true).
 			MarginRight(1)
 
-	// Special Effects
-	GlitchStyle = lipgloss.NewStyle().
-			Foreground(CyberpunkNeonBlue).
-			Background(CyberpunkNeonGreen).
-			Bold(true)
-
-	ScanlineStyle = lipgloss.NewStyle().
-			Foreground(CyberpunkNeonGreen).
-			Background(CyberpunkBlack)
-
-	// Border Styles
-	CyberBorder = lipgloss.NewStyle().
-			Border(lipgloss.RoundedBorder()).
-			BorderForeground(CyberpunkNeonBlue).
-			Padding(1)
-
-	CyberBorderThick = lipgloss.NewStyle().
-				Border(lipgloss.ThickBorder()).
-				BorderForeground(CyberpunkYellow).
-				Padding(1)
-
-	// Divider
+	// Divider - clean line
 	DividerStyle = lipgloss.NewStyle().
-			Foreground(CyberpunkNeonBlue).
-			SetString("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
+			Foreground(ColorCyan).
+			SetString("────────────────────────────────────────")
 
 	// Checkbox Styles
 	CheckboxStyle = lipgloss.NewStyle().
-			Foreground(CyberpunkNeonGreen)
+			Foreground(ColorGreen)
 
 	CheckboxCheckedStyle = lipgloss.NewStyle().
-				Foreground(CyberpunkYellow).
-				Bold(true)
+			Foreground(ColorYellow).
+			Bold(true)
 
 	CheckboxUncheckedStyle = lipgloss.NewStyle().
-				Foreground(CyberpunkGray)
+			Foreground(ColorGray)
 )
 
-// Helper function to create a cyberpunk-style header
-func CyberHeader(text string) string {
+// Helper function to create a clean header (btop-style)
+func Header(text string) string {
 	return TitleStyle.
 		Border(lipgloss.NormalBorder(), false, false, true, false).
-		BorderForeground(CyberpunkNeonBlue).
+		BorderForeground(ColorCyan).
 		MarginBottom(1).
 		Render(text)
 }
 
 // Helper function to create a footer with keybindings
-func CyberFooter(keys string) string {
+func Footer(keys string) string {
 	return lipgloss.NewStyle().
-		Foreground(CyberpunkGray).
-		Background(CyberpunkBlack).
+		Foreground(ColorGray).
 		MarginTop(1).
 		Padding(0, 1).
 		Render(keys)
 }
 
 // Helper function to create a status bar
-func CyberStatusBar(text string, isActive bool) string {
+func StatusBar(text string, isActive bool) string {
 	style := DimTextStyle
 	if isActive {
 		style = InfoStyle
 	}
 	return style.
 		Border(lipgloss.NormalBorder(), true, false, false, false).
-		BorderForeground(CyberpunkNeonBlue).
+		BorderForeground(ColorCyan).
 		Padding(0, 1).
 		Render(text)
 }
 
 // Helper function to create a loading spinner style
-func CyberSpinnerStyle() lipgloss.Style {
+func SpinnerStyle() lipgloss.Style {
 	return lipgloss.NewStyle().
-		Foreground(CyberpunkNeonBlue).
+		Foreground(ColorCyan).
 		Bold(true)
 }

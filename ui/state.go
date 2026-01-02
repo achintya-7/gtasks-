@@ -1,4 +1,4 @@
-package models
+package ui
 
 import (
 	"github.com/achintya-7/gtasks+/pkg/tasks"
@@ -26,6 +26,7 @@ type State struct {
 	// Current TaskList
 	CurrentTaskListID string
 	CurrentTaskID     string
+	DefaultTaskListID string // Track the default task list
 
 	// UI Dimensions
 	Width  int
@@ -37,4 +38,7 @@ type State struct {
 	// LocalCache
 	TaskLists []models.TaskList
 	Tasks     map[string]models.Task
+
+	// Task Lists view state
+	taskListList interface{} // Will hold the list.Model, but we'll use type assertion
 }
