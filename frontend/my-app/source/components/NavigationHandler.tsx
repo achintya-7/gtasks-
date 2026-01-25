@@ -1,6 +1,6 @@
 import React from 'react';
 import { useInput } from 'ink';
-import { useRouter } from '../router/Router';
+import { Routes, useRouter } from '../router/Router';
 
 interface NavigationHandlerProps {
     children: React.ReactNode;
@@ -11,8 +11,11 @@ export default function NavigationHandler({ children }: NavigationHandlerProps):
 
     useInput((input, key) => {
         // Global navigation shortcuts
-        if ((input === 's' || input === 'S') && currentRoute === 'welcome') {
-            navigate('settings');
+        if ((input === 's' || input === 'S') && currentRoute === Routes.WELCOME) {
+            navigate(Routes.SETTINGS);
+        }
+        if ((input === 'g' || input === 'G') && currentRoute === Routes.WELCOME) {
+            navigate(Routes.TASK_GROUPS);
         }
 
         // ESC key goes back
@@ -24,6 +27,7 @@ export default function NavigationHandler({ children }: NavigationHandlerProps):
         if (key.ctrl && input === 'c') {
             process.exit(0);
         }
+
         if (input === 'q' || input === 'Q') {
             process.exit(0);
         }

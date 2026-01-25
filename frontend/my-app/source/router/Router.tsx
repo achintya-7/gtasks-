@@ -1,26 +1,31 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 
-export type Route = 'welcome' | 'settings' | 'menu' | 'tasklists';
+export enum Routes {
+    WELCOME = 'welcome',
+    SETTINGS = 'settings',
+    TASK_GROUPS = 'task_groups',
+    TASK_LISTS = 'task_lists',
+}
 
 interface RouterContextType {
-    currentRoute: Route;
-    navigate: (route: Route) => void;
+    currentRoute: Routes;
+    navigate: (route: Routes) => void;
     goBack: () => void;
-    history: Route[];
+    history: Routes[];
 }
 
 const RouterContext = createContext<RouterContextType | undefined>(undefined);
 
 interface RouterProps {
     children: ReactNode;
-    initialRoute?: Route;
+    initialRoute?: Routes;
 }
 
-export function Router({ children, initialRoute = 'welcome' }: RouterProps): React.JSX.Element {
-    const [history, setHistory] = useState<Route[]>([initialRoute]);
+export function Router({ children, initialRoute = Routes.WELCOME }: RouterProps): React.JSX.Element {
+    const [history, setHistory] = useState<Routes[]>([initialRoute]);
     const currentRoute = history[history.length - 1] || initialRoute;
 
-    const navigate = (route: Route) => {
+    const navigate = (route: Routes) => {
         setHistory((prev) => [...prev, route]);
     };
 

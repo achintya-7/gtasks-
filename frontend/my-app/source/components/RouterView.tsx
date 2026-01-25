@@ -1,20 +1,20 @@
 import React from 'react';
-import { useRouter } from '../router/Router';
+import { Routes, useRouter } from '../router/Router';
 import Welcome from '../views/Welcome';
 import Settings from '../views/Settings';
+import TaskGroups from '../views/TaskGroups';
 
 export default function RouterView(): React.JSX.Element {
     const { currentRoute } = useRouter();
 
     switch (currentRoute) {
-        case 'welcome':
+        case Routes.WELCOME:
             return <Welcome />;
-        case 'settings':
+        case Routes.SETTINGS:
             return <Settings />;
-        case 'menu':
-            // TODO: Add Menu view
-            return <Welcome />;
-        case 'tasklists':
+        case Routes.TASK_GROUPS:
+            return <TaskGroups />;
+        case Routes.TASK_LISTS:
             // TODO: Add TaskLists view
             return <Welcome />;
         default:
